@@ -1,0 +1,287 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>StockSense AI | Intelligent Market Analytics</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/lucide@latest"></script>
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+
+            <div class="brand">
+                <div class="brand-icon">S</div>
+                <div>
+                    <h2>StockSense<span> AI</span></h2>
+                    <p>INTELLIGENT ANALYTICS</p>
+                </div>
+            </div>
+
+            <div class="sidebar-section">
+                <p class="section-label">MENU</p>
+
+                <a href="#" class="nav-link active">
+                    <i data-lucide="layout-dashboard"></i>
+                    Dashboard
+                </a>
+
+                <a href="#market" class="nav-link">
+                    <i data-lucide="chart-no-axes-combined"></i>
+                    Market Overview
+                </a>
+
+                <a href="#predictions" class="nav-link">
+                    <i data-lucide="brain-circuit"></i>
+                    AI Predictions
+                </a>
+            </div>
+
+            <div class="sidebar-bottom">
+                <div class="ai-status">
+                    <span class="status-dot"></span>
+                    <span>AI Engine Active</span>
+                </div>
+                <p>StockSense AI v1.0</p>
+                <p>Educational ML Prototype</p>
+            </div>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+
+            <!-- TOP BAR -->
+            <header class="topbar">
+
+                <div>
+                    <p class="breadcrumb">WORKSPACE / OVERVIEW</p>
+                    <h1>Market Dashboard</h1>
+                </div>
+
+                <div class="topbar-right">
+                    <div class="live-indicator">
+                        <span class="status-dot"></span>
+                        Historical Data
+                    </div>
+
+                    <div class="profile">
+                        <div class="profile-avatar">AI</div>
+                        <span>Stock Analyst</span>
+                    </div>
+                </div>
+
+            </header>
+
+
+            <!-- WELCOME -->
+            <section class="welcome-section">
+                <div>
+                    <h2>Welcome to StockSense AI <span>✦</span></h2>
+                    <p>Explore Indian market data with machine learning analytics.</p>
+                </div>
+
+                <div class="date-display" id="currentDate"></div>
+            </section>
+
+
+            <!-- STOCK SELECTOR -->
+            <section class="selector-section" id="market">
+
+                <div class="selector-heading">
+                    <div>
+                        <h3>Select a Stock</h3>
+                        <p>Choose a company to explore its historical data and model results.</p>
+                    </div>
+                </div>
+
+                <div class="selector-controls">
+                    <select id="stockSelect">
+                        <option value="">Loading stocks...</option>
+                    </select>
+
+                    <button id="analyzeBtn" class="primary-btn">
+                        <i data-lucide="sparkles"></i>
+                        Analyze Stock
+                    </button>
+                </div>
+
+            </section>
+
+
+            <!-- METRIC CARDS -->
+            <section class="metrics-grid">
+
+                <div class="metric-card">
+                    <div class="metric-top">
+                        <span>Latest Close Price</span>
+                        <div class="metric-icon purple">
+                            <i data-lucide="indian-rupee"></i>
+                        </div>
+                    </div>
+                    <h2 id="latestPrice">₹ --</h2>
+                    <p>Latest available historical close</p>
+                </div>
+
+                <div class="metric-card">
+                    <div class="metric-top">
+                        <span>Predicted Price</span>
+                        <div class="metric-icon blue">
+                            <i data-lucide="target"></i>
+                        </div>
+                    </div>
+                    <h2 id="predictedPrice">₹ --</h2>
+                    <p>Experimental model output</p>
+                </div>
+
+                <div class="metric-card">
+                    <div class="metric-top">
+                        <span>Direction Accuracy</span>
+                        <div class="metric-icon green">
+                            <i data-lucide="brain"></i>
+                        </div>
+                    </div>
+                    <h2 id="directionAccuracy">--%</h2>
+                    <p>Historical test-set accuracy</p>
+                </div>
+
+                <div class="metric-card">
+                    <div class="metric-top">
+                        <span>Price Model MAE</span>
+                        <div class="metric-icon orange">
+                            <i data-lucide="activity"></i>
+                        </div>
+                    </div>
+                    <h2 id="priceMAE">₹ --</h2>
+                    <p>Mean Absolute Error</p>
+                </div>
+
+            </section>
+
+
+            <!-- CHART SECTION -->
+            <section class="content-grid">
+
+                <div class="panel chart-panel">
+
+                    <div class="panel-header">
+                        <div>
+                            <h3>Stock Price History</h3>
+                            <p>Historical closing price movement</p>
+                        </div>
+
+                        <span class="panel-tag">PRICE CHART</span>
+                    </div>
+
+                    <div class="chart-container">
+                        <canvas id="priceChart"></canvas>
+                    </div>
+
+                </div>
+
+
+                <div class="panel prediction-panel" id="predictions">
+
+                    <div class="panel-header">
+                        <div>
+                            <h3>AI Analysis</h3>
+                            <p>Machine learning results</p>
+                        </div>
+                    </div>
+
+                    <div class="prediction-result">
+                        <div class="prediction-symbol">
+                            <i data-lucide="brain-circuit"></i>
+                        </div>
+
+                        <h2 id="directionResult">Awaiting Analysis</h2>
+                        <p id="directionDescription">
+                            Select a stock and run the analysis.
+                        </p>
+                    </div>
+
+                    <div class="prediction-details">
+                        <div>
+                            <span>Selected Model</span>
+                            <strong id="modelName">--</strong>
+                        </div>
+
+                        <div>
+                            <span>Price RMSE</span>
+                            <strong id="priceRMSE">--</strong>
+                        </div>
+                    </div>
+
+                    <button id="runPredictionBtn" class="secondary-btn">
+                        <i data-lucide="zap"></i>
+                        Run AI Analysis
+                    </button>
+
+                </div>
+
+            </section>
+
+
+            <!-- DATA TABLE -->
+            <section class="panel table-panel">
+
+                <div class="panel-header">
+                    <div>
+                        <h3>Recent Market Data</h3>
+                        <p>Latest available historical records</p>
+                    </div>
+
+                    <span class="panel-tag">MARKET DATA</span>
+                </div>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Open</th>
+                                <th>High</th>
+                                <th>Low</th>
+                                <th>Close</th>
+                                <th>Volume</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="marketTableBody">
+                            <tr>
+                                <td colspan="6" class="empty-state">
+                                    Select a stock to load historical data.
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </section>
+
+
+            <!-- FOOTER -->
+            <footer class="footer">
+                <p>© 2026 StockSense AI. Built with Python, Flask and Machine Learning.</p>
+                <p>For educational purposes only. Model outputs are experimental, not financial advice.</p>
+            </footer>
+
+        </main>
+
+    </div>
+
+    <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+
+</body>
+</html>
