@@ -1,53 +1,117 @@
-# 💰 Student Expense Tracker
+# 📈 StockSense AI – Indian Stock Market Analysis & Prediction
 
-A simple and interactive expense management application built using Python and Streamlit to help students record, organize, and monitor their daily expenses.
+An AI-powered stock market analysis platform built using Python and Flask to analyze historical stock data, evaluate machine learning models, and visualize market trends for Indian stocks listed on NSE and BSE.
 
 ## 🚀 Project Overview
 
-Managing money as a student can be challenging. The Student Expense Tracker provides an easy-to-use platform where students can track their spending, categorize expenses, and understand their spending habits.
+StockSense AI combines machine learning, historical market data, and an interactive dashboard to explore stock market trends.
 
-The application is designed to make personal expense management simple, organized, and accessible.
+The platform uses historical stock prices to generate technical indicators and evaluate models for price estimation and market direction classification.
 
 ## ✨ Features
 
-- **Student Login:** Individual student accounts.
-- **Add Expenses:** Record daily expenses with details.
-- **Expense Categories:** Organize spending into different categories.
-- **Expense History:** View previously recorded transactions.
-- **Expense Tracking:** Monitor total spending.
-- **Data Storage:** Store expense records using JSON.
-- **Interactive Dashboard:** Simple and user-friendly Streamlit interface.
+- Interactive stock market dashboard.
+- Historical stock price visualization.
+- Support for 8 Indian stocks.
+- Historical market data using Yahoo Finance.
+- Technical indicators and feature engineering.
+- Machine learning models for price estimation.
+- Market direction classification (UP/DOWN).
+- Model evaluation using accuracy, MAE and RMSE.
+- Responsive dark-themed user interface.
 
-## 📂 Expense Categories
+## 📊 Supported Stocks
 
-The application supports the following categories:
-
-- Food
-- Transport
-- Education
-- Entertainment
-- Shopping
-- Recharge
-- Hostel
-- Other
+| Company | Symbol |
+|---|---|
+| Reliance Industries | RELIANCE |
+| Tata Consultancy Services | TCS |
+| Infosys | INFY |
+| HDFC Bank | HDFCBANK |
+| ICICI Bank | ICICIBANK |
+| Tata Motors | TATAMOTORS |
+| State Bank of India | SBIN |
+| ITC Limited | ITC |
 
 ## 🛠️ Tech Stack
 
-| Technology | Purpose |
-|---|---|
-| Python | Core programming language |
-| Streamlit | Web application interface |
-| JSON | Expense data storage |
-| Pandas | Data handling and processing |
+**Backend**
+- Python
+- Flask
+- SQLAlchemy
+- Flask-Migrate
+
+**Machine Learning**
+- Pandas
+- NumPy
+- Scikit-learn
+- Random Forest
+- Logistic Regression
+
+**Frontend**
+- HTML
+- CSS
+- JavaScript
+- Chart.js
+
+**Data Source**
+- Yahoo Finance (`yfinance`)
+
+## 🧠 Machine Learning Approach
+
+The project uses historical stock market data to create features such as:
+
+- Moving Averages (MA5, MA10, MA20)
+- Exponential Moving Averages (EMA20, EMA50)
+- Relative Strength Index (RSI)
+- MACD
+- Bollinger Bands
+- Daily Returns
+- Volume Indicators
+- Momentum Indicators
+
+### Models
+
+1. Random Forest Regressor – estimates stock prices.
+2. Random Forest Classifier – classifies market direction.
+3. Logistic Regression – classifies market direction.
+
+### Model Evaluation
+
+Models are evaluated using:
+
+- Accuracy
+- Precision
+- Recall
+- F1-score
+- Mean Absolute Error (MAE)
+- Root Mean Squared Error (RMSE)
+
+Model performance is evaluated on historical test data. Results may vary across stocks and time periods.
 
 ## 📁 Project Structure
 
 ```text
-StudentExpenseTracker/
+StockSense-AI/
 │
+├── controllers/
+├── migrations/
+├── ml/
+│   ├── evaluation/
+│   ├── features/
+│   └── models/
+│
+├── models/
+├── repositories/
+├── services/
+├── static/
+│   ├── css/
+│   └── js/
+│
+├── templates/
 ├── app.py
-├── expense_tracker.py
-├── expenses.json
+├── config.py
+├── database.py
 ├── requirements.txt
 └── README.md
 ```
@@ -57,13 +121,13 @@ StudentExpenseTracker/
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/adityasingh10pcc-design/Student-Expense-Tracker.git
+git clone https://github.com/adityasingh10pcc-design/StockSense-AI.git
 ```
 
-### 2. Navigate to the project directory
+### 2. Open the project folder
 
 ```bash
-cd Student-Expense-Tracker
+cd StockSense-AI
 ```
 
 ### 3. Create a virtual environment
@@ -89,31 +153,27 @@ pip install -r requirements.txt
 ### 6. Run the application
 
 ```bash
-streamlit run app.py
+python app.py
 ```
 
-The application will open in your browser, usually at:
+### 7. Open in browser
 
 ```text
-http://localhost:8501
+http://127.0.0.1:5000
 ```
-
-## 🎯 Project Objectives
-
-- Encourage better financial awareness among students.
-- Make daily expense tracking easier.
-- Organize expenses into meaningful categories.
-- Provide a simple digital alternative to manual expense records.
-- Practice Python programming and application development.
 
 ## 🔮 Future Improvements
 
-- Monthly and weekly expense reports.
-- Interactive charts and visual analytics.
-- Budget setting and spending alerts.
-- Export expense reports to CSV or PDF.
-- Cloud database integration.
-- Improved authentication and account security.
+- Real-time market data integration.
+- Improved prediction models.
+- Interactive portfolio tracking.
+- Watchlist functionality.
+- Additional technical indicators.
+- Improved model validation and backtesting.
+
+## ⚠️ Disclaimer
+
+StockSense AI is an educational and experimental machine learning project. Its model outputs are not guaranteed to be accurate and must not be treated as financial or investment advice.
 
 ## 👨‍💻 Author
 
@@ -121,12 +181,8 @@ http://localhost:8501
 
 Computer Engineering Student
 
-GitHub: [adityasingh10pcc-design](https://github.com/adityasingh10pcc-design)
-
-## ⚠️ Disclaimer
-
-This project is developed for educational purposes and personal expense management.
+GitHub: https://github.com/adityasingh10pcc-design
 
 ---
 
-⭐ If you find this project useful, consider giving the repository a star!
+⭐ If you find this project interesting, consider giving it a star!
